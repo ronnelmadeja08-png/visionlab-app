@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionLab — Visual AI &amp; Number Lab</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="phone" id="phoneShell" data-accent="brand">
+        <div class="ambient-glow"></div>
+        <div class="toast" id="toast">Prototype action</div>
+
+        <!-- Realistic Status Bar -->
+        <div class="status-bar">
+            <span>9:41</span>
+            <div class="dynamic-island"></div>
+            <div class="status-icons">
+                <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor">
+                    <rect x="0" y="7" width="2.5" height="4" rx="0.8" />
+                    <rect x="4" y="5" width="2.5" height="6" rx="0.8" />
+                    <rect x="8" y="2.5" width="2.5" height="8.5" rx="0.8" />
+                    <rect x="12" y="0" width="2.5" height="11" rx="0.8" opacity="0.35" />
+                </svg>
+                <svg width="15" height="11" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round">
+                    <path d="M1.5 4.2a9.5 9.5 0 0 1 13 0" />
+                    <path d="M4.2 7a5.6 5.6 0 0 1 7.6 0" />
+                    <circle cx="8" cy="10" r="1" fill="currentColor" stroke="none" />
+                </svg>
+                <svg width="22" height="11" viewBox="0 0 24 12" fill="none">
+                    <rect x="0.8" y="1" width="19.5" height="10" rx="2.8" stroke="currentColor" stroke-opacity="0.45"
+                        stroke-width="1.3" />
+                    <rect x="2.5" y="2.7" width="15" height="6.6" rx="1.4" fill="currentColor" />
+                    <path d="M21.8 4.2v3.6" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.6"
+                        stroke-linecap="round" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- 1. SPLASH SCREEN -->
+        <section id="splash" class="screen active" data-accent="brand" data-nav="false">
+            <div class="splash-wrap">
+                <div class="mascot-ring">
+                    <svg width="74" height="74" viewBox="0 0 80 80" fill="none">
+                        <rect x="16" y="18" width="48" height="44" rx="18" fill="url(#dinoGrad)" />
+                        <path d="M28 18l4-8 6 7M42 17l5-8 5 9" stroke="#38bdf8" stroke-width="3.5"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <rect x="23" y="29" width="34" height="16" rx="8" fill="#091122" />
+                        <circle cx="33" cy="37" r="3.5" fill="#22d3ee" />
+                        <circle cx="47" cy="37" r="3.5" fill="#22d3ee" />
+                        <path d="M33 52c3 3 11 3 14 0" stroke="#091122" stroke-width="3" stroke-linecap="round" />
+                        <defs>
+                            <linearGradient id="dinoGrad" x1="16" y1="18" x2="64" y2="62"
+                                gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#34d399" />
+                                <stop offset="1" stop-color="#06b6d4" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="brand-wordmark">VISIONLAB</div>
+                <p class="brand-sub">Visual AI Suite &bull; Sign, Creature &amp; Number Lab</p>
+                <div class="progress-track">
+                    <div class="progress-fill"></div>
+                </div>
+                <span style="font-size:12px;color:var(--text-dim);">Initializing workspace...</span>
+                <button class="btn btn-ghost btn-sm" style="width:auto;margin-top:26px;" onclick="show('login')">Skip
+                    Intro</button>
+            </div>
+        </section>
+
+        <!-- 1B. LOGIN / SIGN UP -->
+        <section id="login" class="screen" data-accent="brand" data-nav="false">
+            <div class="auth-wrap">
+                <div class="auth-header">
+                    <div class="auth-logo">
+                        <svg width="38" height="38" viewBox="0 0 80 80" fill="none">
+                            <rect x="16" y="18" width="48" height="44" rx="18" fill="url(#dinoGradAuth)" />
+                            <path d="M28 18l4-8 6 7M42 17l5-8 5 9" stroke="#38bdf8" stroke-width="4"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <rect x="23" y="29" width="34" height="16" rx="8" fill="#091122" />
+                            <circle cx="33" cy="37" r="3.5" fill="#22d3ee" />
+                            <circle cx="47" cy="37" r="3.5" fill="#22d3ee" />
+                            <path d="M33 52c3 3 11 3 14 0" stroke="#091122" stroke-width="3" stroke-linecap="round" />
+                            <defs>
+                                <linearGradient id="dinoGradAuth" x1="16" y1="18" x2="64" y2="62"
+                                    gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#34d399" />
+                                    <stop offset="1" stop-color="#06b6d4" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <h1 id="authHeading">Welcome Back</h1>
+                    <p id="authSub">Sign in to sync your scans and saved vault</p>
+                </div>
+
+                <div class="card">
+                    <div class="auth-tabs" role="tablist">
+                        <button type="button" class="auth-tab active" id="tabSignIn"
+                            onclick="setAuthMode('signin')">Sign In</button>
+                        <button type="button" class="auth-tab" id="tabSignUp" onclick="setAuthMode('signup')">Create
+                            Account</button>
+                    </div>
+
+                    <form id="authForm" onsubmit="handleAuth(event)">
+                        <div class="input-group hidden" id="nameGroup">
+                            <label class="input-label" for="authName">Full Name</label>
+                            <input class="input-field" id="authName" type="text" placeholder="Alex Rivera"
+                                autocomplete="name">
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label" for="authEmail">Email Address</label>
+                            <input class="input-field" id="authEmail" type="email" placeholder="you@example.com"
+                                autocomplete="email" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label" for="authPassword">Password</label>
+                            <div class="input-wrap">
+                                <input class="input-field" id="authPassword" type="password"
+                                    placeholder="Enter password" autocomplete="current-password" required>
+                                <button type="button" class="input-toggle" onclick="togglePassword()"
+                                    aria-label="Show or hide password">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                        <circle cx="12" cy="12" r="3" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="auth-meta">
+                            <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+                                <input type="checkbox" id="rememberMe" checked>
+                                <span>Remember me</span>
+                            </label>
+                            <button type="button" class="auth-link"
+                                onclick="toast('Password reset link sent (UI Demo)')">Forgot password?</button>
+                        </div>
+
+                        <button type="submit" class="btn btn-brand" id="authSubmitBtn">Sign In</button>
+                    </form>
+
+                    <div class="auth-divider">or</div>
+
+                    <div class="btn-grid-2">
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="demoLogin()">Demo User</button>
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="guestLogin()">Guest Mode</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. HOME DASHBOARD -->
+        <section id="home" class="screen has-nav" data-accent="brand" data-nav="true" data-tab="home">
+            <div class="topbar">
+                <div class="topbar-left">
+                    <span class="topbar-title" style="font-size:18px;">VisionLab</span>
+                    <span class="badge-pill">v2.0 UI</span>
+                </div>
+                <button class="icon-btn" onclick="show('settings')" aria-label="Settings">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="hero-card">
+                <div class="hero-mascot">
+                    <svg width="44" height="44" viewBox="0 0 80 80" fill="none">
+                        <rect x="16" y="18" width="48" height="44" rx="18" fill="url(#dinoGrad2)" />
+                        <path d="M28 18l4-8 6 7M42 17l5-8 5 9" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <rect x="23" y="29" width="34" height="16" rx="8" fill="#091122" />
+                        <circle cx="33" cy="37" r="3.5" fill="#22d3ee" />
+                        <circle cx="47" cy="37" r="3.5" fill="#22d3ee" />
+                        <path d="M33 52c3 3 11 3 14 0" stroke="#091122" stroke-width="3" stroke-linecap="round" />
+                        <defs>
+                            <linearGradient id="dinoGrad2" x1="16" y1="18" x2="64" y2="62"
+                                gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#34d399" />
+                                <stop offset="1" stop-color="#06b6d4" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="hero-copy">
+                    <h1 id="homeGreeting">Ready to Scan?</h1>
+                    <p>Translate ASL gestures, identify creatures, or generate lotto insights in one hub.</p>
+                </div>
+            </div>
+
+            <div class="stat-strip">
+                <div class="stat-pill"><b id="statSigns">1</b><span>Signs Saved</span></div>
+                <div class="stat-pill"><b id="statMonsters">1</b><span>Monsters</span></div>
+                <div class="stat-pill"><b id="statLotto">6/58</b><span>Lotto Pool</span></div>
+            </div>
+
+            <div class="section-label">Core Modules</div>
+            <div class="module-list">
+                <button class="module-card" onclick="show('sign')">
+                    <div class="module-icon aqua">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 11V6a2 2 0 0 0-4 0v5" />
+                            <path d="M14 10V4a2 2 0 0 0-4 0v6" />
+                            <path d="M10 10.5V6a2 2 0 0 0-4 0v8" />
+                            <path
+                                d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+                        </svg>
+                    </div>
+                    <div class="module-info">
+                        <h3>Sign Language Translator</h3>
+                        <p>Live camera or image ASL gesture recognition</p>
+                    </div>
+                    <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2">
+                        <path d="M9 18l6-6-6-6" />
+                    </svg>
+                </button>
+
+                <button class="module-card" onclick="show('monster')">
+                    <div class="module-icon cyan">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2" />
+                            <rect x="7" y="8" width="10" height="8" rx="3" />
+                            <circle cx="10.5" cy="12" r="1" fill="currentColor" />
+                            <circle cx="13.5" cy="12" r="1" fill="currentColor" />
+                        </svg>
+                    </div>
+                    <div class="module-info">
+                        <h3>Monstrous Scanner</h3>
+                        <p>Creature classification, palette &amp; lore card</p>
+                    </div>
+                    <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2">
+                        <path d="M9 18l6-6-6-6" />
+                    </svg>
+                </button>
+
+                <button class="module-card" onclick="show('lotto')">
+                    <div class="module-icon rose">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9" />
+                            <circle cx="12" cy="12" r="4" />
+                            <path d="M12 3v2M12 19v2M3 12h2M19 12h2" />
+                        </svg>
+                    </div>
+                    <div class="module-info">
+                        <h3>Lotto Number Lab</h3>
+                        <p>Lucky number generator, seed scan &amp; draw simulator</p>
+                    </div>
+                    <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2">
+                        <path d="M9 18l6-6-6-6" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="section-label">Recent Activity</div>
+            <div class="card" id="recentActivityList" style="padding: 6px 14px;">
+                <div class="list-row" style="cursor:pointer" onclick="openVaultItem('default-sign')">
+                    <div class="list-row-left">
+                        <span class="badge-pill aqua">ASL</span>
+                        <span>“Thank You” Gesture</span>
+                    </div>
+                    <span style="font-size:12px;color:var(--text-dim);">96% match</span>
+                </div>
+                <div class="list-row" style="cursor:pointer" onclick="openVaultItem('default-dragon')">
+                    <div class="list-row-left">
+                        <span class="badge-pill cyan">SCAN</span>
+                        <span>Ember Winged Dragon</span>
+                    </div>
+                    <span style="font-size:12px;color:var(--text-dim);">Mythic</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SIGN LANGUAGE HUB -->
+        <section id="sign" class="screen has-nav" data-accent="aqua" data-nav="true" data-tab="sign">
+            <div class="topbar">
+                <div class="topbar-left">
+                    <button class="icon-btn" onclick="show('home')" aria-label="Back">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2">
+                            <path d="M15 18l-6-6 6-6" />
+                        </svg>
+                    </button>
+                    <span class="topbar-title">Sign Translator</span>
+                </div>
+                <span class="badge-pill aqua">ASL Engine</span>
+            </div>
+
+            <div class="card" style="text-align:center;margin-bottom:14px;">
+                <div class="module-icon aqua" style="width:62px;height:62px;border-radius:20px;margin:0 auto 12px;">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 11V6a2 2 0 0 0-4 0v5" />
+                        <path d="M14 10V4a2 2 0 0 0-4 0v6" />
+                        <path d="M10 10.5V6a2 2 0 0 0-4 0v8" />
+                        <path
+                            d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+                    </svg>
+                </div>
+                <h2 style="font-size:18px;margin-bottom:6px;">Choose Input Source</h2>
+                <p style="font-size:12.5px;color:var(--text-muted);line-height:1.45;">Record a live hand gesture or
+                    upload a still image to preview ASL translation breakdown.</p>
+            </div>
+
+            <div class="btn-grid-2" style="margin-bottom:16px;">
+                <button class="action-tile" onclick="show('captureVideo')">
+                    <div class="module-icon aqua">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M23 7l-7 5 7 5V7z" />
+                            <rect x="1" y="5" width="15" height="14" rx="2" />
+                        </svg>
+                    </div>
+                    <b>Capture Video</b>
+                    <span>Live viewfinder HUD</span>
+                </button>
+                <button class="action-tile" onclick="show('captureImage')">
+                    <div class="module-icon aqua">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="3" />
+                            <circle cx="8.5" cy="8.5" r="1.5" />
+                            <path d="M21 15l-5-5L5 21" />
+                        </svg>
+                    </div>
+                    <b>Capture Image</b>
+                    <span>Pick from gallery</span>
+                </button>
+            </div>
+
+            <div class="section-label">Try Quick Sample Gesture</div>
+            <div class="card">
+                <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">Tap a sample preset to preview
+                    the analysis flow:</p>
+                <div class="chip-row">
+                    <button class="chip active" onclick="selectSignSample('thankyou', this)">🤚 “Thank You”</button>
+                    <button class="chip" onclick="selectSignSample('hello', this)">👋 “Hello”</button>
+                    <button class="chip" onclick="selectSignSample('iloveyou', this)">🤟 “I Love You”</button>
+                    <button class="chip" onclick="selectSignSample('please', this)">🖐️ “Please”</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. CAPTURE VIDEO -->
+        <section id="captureVideo" class="screen" data-accent="aqua" data-nav="false">
+            <div class="topbar">
+                <div class="topbar-left">
+                    <button class="icon-btn" onclick="show('sign')" aria-label="Back">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2">
+                            <path d="M15 18l-6-6 6-6" />
+                        </svg>
+                    </button>
+                    <span class="topbar-title">Live Gesture Capture</span>
+                </div>
+                <span class="badge-pill aqua">60 FPS HUD</span>
+            </div>
+
+            <div class="stage hud-corners" id="videoStage">
+                <div class="hud-pill" id="recTimerPill"><span class="rec-dot" id="recDot"></span> <span
+                        id="recTimerLabel">REC &bull; 00:04</span></div>
+                <button type="button" class="hud-pill hud-pill-btn" id="liveCamBtn" style="left:auto;right:12px;"
+                    onclick="toggleLiveCamera()">Live Cam: OFF</button>
+                <video id="liveCamVideo" autoplay playsinline muted class="hidden"></video>
+                <div id="handMeshSvg" class="sign-prop">
+                    <div class="sign-emoji outward" aria-hidden="true">🤚</div>
+                    <span class="sign-motion-tag">Hand Mesh &bull; 21 Keypoints</span>
+                </div>
+            </div>
+
+            <p style="text-align:center;font-size:12.5px;color:var(--text-muted);margin-bottom:8px;">Align hand
+                within
+                the cyan frame for gesture tracking</p>
+
+            <div class="cam-controls">
+                <button class="cam-mini" onclick="toggleRecording()" aria-label="Record">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#ef4444">
+                        <circle cx="12" cy="12" r="7" />
+                    </svg>
+                </button>
+                <button class="shutter-btn" onclick="analyzeSignCapture()" aria-label="Analyze Capture">
+                    <span>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8 5v14l11-7z" />
+                        </svg>
+                    </span>
+                </button>
+                <button class="cam-mini" onclick="togglePauseCapture()" aria-label="Pause">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <rect x="6" y="5" width="4" height="14" rx="1" />
+                        <rect x="14" y="5" width="4" height="14" rx="1" />
+                    </svg>
+                </button>
+            </div>
+
+            <button class="btn btn-aqua" style="margin-top:auto;" onclick="analyzeSignCapture()">Analyze
+                Captured
+                Clip</button>
+        </section>
+
+        <!-- 5. CAPTURE IMAGE -->
+        <section id="captureImage" class="screen" data-accent="aqua" data-nav="false">
+            <div class="topbar">
+                <div class="topbar-left">
+                    <button class="icon-btn" onclick="show('sign')" aria-label="Back">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2">
+                            <path d="M15 18l-6-6 6-6" />
+                        </svg>
+                    </button>
+                    <span class="topbar-title">Upload Sign Image</span>
+                </div>
+                <span class="badge-pill aqua">Image Mode</span>
+            </div>
+
+            <label class="dropzone" for="signFile">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+                <b style="font-size:14px;">Choose an Image from Device</b>
+                <p>Supports PNG, JPG, or WEBP gesture photos</p>
+            </label>
+            <input id="signFile" type="file" accept="image/*" hidden onchange="previewFile(this,'signPreview')">
+
+            <div class="stage hud-corners" id="signPreview">
+                <div class="hud-pill">Sample: ASL “Thank You”</div>
+                <div class="sign-prop">
+                    <div class="sign-emoji outward" aria-hidden="true">🤚</div>
+                    <span class="sign-motion-tag">Chin &rarr; Outward</span>
+                </div>
+            </div>
+
+            <button class="btn btn-aqua" style="margin-top:auto;" onclick="analyzeSignUpload()">Analyze Sign
+                Image</button>
+        </section>
+
+        <!-- 6. ANALYZING SIGN -->
+        <section id="analyzingSign" class="screen" data-accent="aqua" data-nav="false">
+            <div class="topbar">
+                <div class="topbar-left">
+                    <button class="icon-btn" onclick="show('sign')" aria-label="Cancel">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2">
+                            <path d="M18 6L6 18M6 6l12 12" />
+                        </svg>
+                    </button>
+                    <span class="topbar-title">Analyzing Gesture</span>
+                </div>
+                <span class="badge-pill aqua">Processing</span>
+            </div>
+
+            <div class="stage hud-corners">
+                <div class="scan-beam"></div>
+                <div class="hud-pill">21 Hand Keypoints</div>
+                <div class="sign-prop" id="analyzingHandProp">
+                    <div class="sign-emoji outward" aria-hidden="true">🤚</div>
+                    <span class="sign-motion-tag">Tracking Handshape...</span>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom:14px;">
+                <div class="progress-track" style="max-width:100%;margin-bottom:12px;">
+                    <div class="progress-fill determinate" id="signProgressFill"></div>
+                </div>
+                <div class="step-check"><span class="step-dot" style="color:var(--aqua);">&#9675;</span> Hand &amp; chin
+                    anchor localized</div>
+                <div class="step-check"><span class="step-dot" style="color:var(--aqua);">&#9675;</span> Motion
+                    trajectory mapped</div>
+                <div class="step-check"><span class="step-dot" style="color:var(--aqua);">&#9675;</span> Generating ASL
+                    breakdown...</div>
+            </div>
+        </section>
+
+        <!-- 7. SIGN RESULT -->
+        <section id="signResult" class="screen has-nav" data-accent="aqua" data-nav="true" data-tab="sign">
+            <div class="topbar">
+                <div class="topbar-left">
+                    <button class="icon-btn" onclick="show('sign')" aria-label="Back">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2">
+                            <path d="M15 18l-6-6 6-6" />
+                        </svg>
+                    </button>
+                    <span class="topbar-title">Sign Breakdown</span>
+                </div>
+                <span class="badge-pill emerald" id="signConfidenceBadge">96% Match</span>
+            </div>
+
+            <div class="stage compact hud-corners" id="signVisualStage" onclick="viewResultImage('sign')">
+                <div class="hud-pill" id="signGlossPill">ASL Gloss: THANK-YOU</div>
+                <div class="sign-prop">
+                    <div class="sign-emoji outward" aria-hidden="true">🤚</div>
+                    <span class="sign-motion-tag">Chin &rarr; Outward</span>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom:12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                    <div>
+                        <h2 style="font-size:20px;font-weight:800;" id="signTitle">“Thank You”</h2>
+                        <span style="font-size:12px;color:var(--text-muted);" id="signSubtitle">American Sign
+                            Language
+                            (ASL) &bull; Courtesy</span>
+                    </div>
+                    <button class="icon-btn" id="signSpeakBtn" onclick="speakCurrentSign()" aria-label="Speak">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="meter-row">
+                    <div class="meter-head">
+                        <span>Confidence Score</span>
+                        <span style="color:var(--aqua);" id="signConfidenceValue">96%</span>
+                    </div>
+                    <div class="meter-track">
+                        <div class="meter-fill" id="signConfidenceFill"
+                            style="width:96%;background:linear-gradient(90deg,#22d3ee,#34d399);">
+                        </div>
+                    </div>
+                </div>
+
+                <p style="font-size:13px;line-height:1.55;color:var(--text-muted);margin-top:10px;" id="signStepsText">
+                    <b style="color:var(--text-main);">Execution Steps:</b><br>
+                    1. Touch the fingertips of an open, flat hand near the chin or mouth.<br>
+                    2. Move the hand smoothly outward and slightly downward toward the listener.
+                </p>
+            </div>
+
+            <div class="btn-grid-2">
+                <button class="btn btn-ghost btn-sm" onclick="saveCurrentSign()">Save
+                    Phrase</button>
+                <button class="btn btn-aqua btn-sm" onclick="show('sign')">Scan Another</button>
+            </div>
+        </section>
+
+        <!-- 8. MONSTROUS SCANNER HUB -->
+        <section id="monster" class="screen has-nav" data-accent="cyan" data-nav="true" data-tab="monster">
+            <div class="topbar">
+                <div class="topbar-left">
+                    <button class="icon-btn" onclick="show('home')" aria-label="Back">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2">
+                            <path d="M15 18l-6-6 6-6" />
+                        </svg>
+                    </button>
+                    <span class="topbar-title">Monstrous Scanner</span>
+                </div>
+                <span class="badge-pill cyan">Monsterpedia</span>
+            </div>
+
+            <div class="card" style="text-align:center;margin-bottom:12px;">
+                <div class="module-icon cyan" style="width:58px;height:58px;border-radius:18px;margin:0 auto 10px;">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2" />
+                        <rect x="7" y="8" width="10" height="8" rx="3" />
+                        <circle cx="10.5" cy="12" r="1" fill="currentColor" />
+                        <circle cx="13.5" cy="12" r="1" fill="currentColor" />
+                    </svg>
+                </div>
+                <h2 style="font-size:18px;margin-bottom:5px;">AR Monster Radar</h2>
+                <p style="font-size:12.5px;color:var(--text-muted);line-height:1.45;margin-bottom:14px;">Sweep the area
+                    to encounter a random creature, or upload a photo to color-match a specimen.</p>
+
+                <button class="btn btn-cyan" onclick="startRandomMonsterScan()" style="margin-bottom:10px;">Quick Radar
+                    Scan</button>
+
+                <div class="btn-grid-2">
+                    <label class="btn btn-ghost btn-sm" for="monsterQuickFile">Upload Photo</label>
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="show('internal')">Browse Folders</button>
+                </div>
+                <input id="monsterQuickFile" type="file" accept="image/*" hidden
+                    onchange="previewFile(this,'monsterQuickPreview')">
+            </div>
+
+            <div class="card" style="margin-bottom:14px;">
+                <div class="discovery-bar">
+                    <span>Monsterpedia Discovery</span>
+                    <span style="color:var(--cyan);" id="discoveryCountBadge">1 / 10 Unlocked</span>
+                </div>
+                <div class="progress-track" style="max-width:100%;margin:0;">
+                    <div class="progress-fill cyan determinate" id="discoveryProgressFill" style="width:10%;"></div>
+                </div>
+            </div>
+
+            <div class="section-label">Monsterpedia Collection</div>
+            <div class="card" id="monsterPresetsList" style="padding: 6px 14px;"></div>
+        </section>
+
+        <!-- 9. INTERNAL STORAGE -->
+        <section id="internal" class="screen" data-accent="cyan" data-nav="false">
+            <div class="topbar">
+                <div class="topbar-left">
+                    <button class="icon-btn" onclick="show('monster')" aria-label="Back">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2">
+                            <path d="M15 18l-6-6 6-6" />
+                        </svg>
+                    </button>
+                    <span class="topbar-title">Internal Storage</span>
+                </div>
+                <span class="badge-pill cyan">64 GB Free</span>
+            </div>
+
+            <div class="card" style="margin-bottom:12px;">
+                <div class="cat-grid">
+                    <div class="cat-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" />
+                            <circle cx="8.5" cy="8.5" r="1.5" />
+                            <path d="M21 15l-5-5L5 21" />
+                        </svg>Images
+                    </div>
+                    <div class="cat-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                        </svg>Docs
+                    </div>
+                    <div class="cat-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M9 18V5l12-2v13" />
+                            <circle cx="6" cy="18" r="3" />
+                            <circle cx="18" cy="16" r="3" />
+                        </svg>Audio
+                    </div>
+                    <div class="cat-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polygon points="23 7 16 12 23 17 23 7" />
+                            <rect x="1" y="5" width="15" height="14" rx="2" />
+                        </svg>Videos
+                    </div>
+                    <div class="cat-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                        </svg>Archives
+                    </div>
+                    <div class="cat-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="4" y="4" width="16" height="16" rx="2" />
+                            <path d="M9 9h6v6H9z" />
+                        </svg>APKs
+                    </div>
+                    <div class="cat-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>Downloads
+                    </div>
+                    <div class="cat-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                        </svg>Favorites
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="padding: 6px 14px;margin-bottom:12px;">
+                <div class="list-row">
+                    <div class="list-row-left"><span>My Phone</span></div>
+                    <span style="color:var(--text-dim);">&rsaquo;</span>
+                </div>
+                <div class="list-row">
+                    <div class="list-row-left"><span>Recent Captures</span></div>
+                    <span style="color:var(--text-dim);">&rsaquo;</span>
+                </div>
+                <div class="list-row">
+                    <div class="list-row-left"><span>Favorites</span></div>
+                    <span style="color:var(--text-dim);">&rsaquo;</span>
+                </div>
+            </div>
+
+            <label class="btn btn-ghost btn-sm" for="monsterFile" style="margin-bottom:8px;">Pick Image File from
+                Device</label>
+            <input id="monsterFile" type="file" accept="image/*" hidden onchange="previewFile(this,'monsterPreview')">
+            <div id="monsterPreviewRow"
+                style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px;">
+                <span id="monsterPreview" style="font-size:12px;color:var(--text-muted);text-align:center;">
+                    Default sample: thornback.jpg</span>
+                <button type="button" class="btn btn-ghost btn-sm hidden" id="monsterClearBtn"
+                    onclick="clearMonsterFile('monster')"
+                    style="width:auto;padding:4px 9px;font-size:11px;">Remove</button>
+            </div>
+            <button class="btn btn-cyan" style="margin-top:auto;" onclick="show('monsterScan')">Scan Selected
+                File</button>
+        </section>
+
+        <!-- 10. EXTERNAL SOURCE -->
+        <section id="external" class="screen" data-accent="cyan" data-nav="false">
+            <div class="topbar">
+                <div class="topbar-left">
+                    <button class="icon-btn" onclick="show('monster')" aria-label="Back">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2">
+                            <path d="M15 18l-6-6 6-6" />
+                        </svg>
+                    </button>
+                    <span class="topbar-title">External Storage</span>
+                </div>
+                <span class="badge-pill cyan">USB / Cloud</span>
+            </div>
+
+            <label class="dropzone" for="externalFile" style="padding:36px 18px;">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+                </svg>
+                <b style="font-size:15px;">Browse External Media</b>
+                <p>Select a creature illustration or photo from SD card or connected drive</p>
+            </label>
+            <input id="externalFile" type="file" accept="image/*" hidden onchange="previewFile(this,'externalPreview')">
+            <div id="externalPreviewRow"
+                style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:14px;">
+                <span id="externalPreview" style="font-size:12px;color:var(--text-muted);text-align:center;">
+                    No external file chosen (will use Thornback sample)</span>
+                <button type="button" class="btn btn-ghost btn-sm hidden" id="externalClearBtn"
+                    onclick="clearMonsterFile('external')"
+                    style="width:auto;padding:4px 9px;font-size:11px;">Remove</button>
+            </div>
+
+            <button class="btn btn-cyan" style="margin-top:auto;" onclick="show('monsterScan')">Scan Selected
+                File</button>
+        </section>
+
+        <!-- 11. MONSTER SCAN -->
+        <section id="monsterScan" class="screen" data-accent="cyan" data-nav="false">
+            <div class="topbar">
+                <div class="topbar-left">
+                    <button class="icon-btn" onclick="show('monster')" aria-label="Cancel">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2">
+                            <path d="M18 6L6 18M6 6l12 12" />
+                        </svg>
+                    </button>
+                    <span class="topbar-title">Scanning Target</span>
+                </div>
+                <span class="badge-pill cyan">Mesh Pass</span>
+            </div>
+
+            <div class="stage hud-corners" id="scanPreview">
+                <div class="scan-beam"></div>
+                <video id="monsterCamVideo" autoplay playsinline muted class="monster-radar-video hidden"></video>
+                <button type="button" class="hud-pill hud-pill-btn" id="monsterCamBtn" style="left:auto;right:12px;"
+                    onclick="toggleMonsterLiveCam()">Live Cam: OFF</button>
+                <div id="scanRadarContent">
+                    <div class="hud-pill" id="scanHudLabel">Sweeping Area...</div>
+                    <div class="radar-wrap">
+                        <div class="radar-ring"></div>
+                        <div class="radar-ring inner"></div>
+                        <div class="radar-sweep"></div>
+                        <div class="radar-core">?</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom:14px;">
+                <div class="progress-track" style="max-width:100%;margin-bottom:12px;">
+                    <div class="progress-fill cyan determinate" id="monsterProgressFill"></div>
+                </div>
+                <div class="step-check"><span class="step-dot" style="color:var(--cyan);">&#9675;</span> Dominant
+                    palette extracted</div>
+                <div class="step-check"><span class="step-dot" style="color:var(--cyan);">&#9675;</span> Wing &amp;
+                    horn anatomy detected</div>
+                <div class="step-check"><span class="step-dot" style="color:var(--cyan);">&#9675;</span> Compiling
+                    Monsterpedia entry...</div>
+            </div>
+        </section>
+
+        <!-- 12. DRAGON RESULT (MONSTERPEDIA CARD) -->
+        <section id="dragonResult" class="screen has-nav" data-accent="cyan" data-nav="true" data-tab="monster">
+            <div class="topbar">
+                <div class="topbar-left">
+                    <button class="icon-btn" onclick="show('monster')" aria-label="Back">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2">
+                            <path d="M15 18l-6-6 6-6" />
+                        </svg>
+                    </button>
+                    <span class="topbar-title" id="dragonCardNumber">Monsterpedia #042</span>
+                </div>
+                <div style="display:flex;gap:6px;align-items:center;">
+                    <span class="badge-pill emerald hidden" id="monsterSightingBadge">New!</span>
+                    <span class="badge-pill amber" id="dragonClassBadge">Mythic Class</span>
+                </div>
+            </div>
+
+            <div class="stage compact hud-corners" id="resultDragonStage" onclick="viewResultImage('monster')">
+                <div class="hud-pill" id="dragonElementPill">Element: Fire / Aerial</div>
+                <svg width="130" height="130" viewBox="0 0 160 160" fill="none">
+                    <path
+                        d="M35 92C22 65 42 38 66 52L82 32l12 18c18-14 42 4 30 28-6 12-18 18-26 28l12 20H52l8-20c-10-4-19-8-25-14z"
+                        fill="url(#dragonGrad2)" />
+                    <path d="M88 46l8-14 6 12M102 48l10-10 2 14" stroke="#fde047" stroke-width="3"
+                        stroke-linecap="round" />
+                    <circle cx="96" cy="60" r="3.5" fill="#091122" />
+                    <defs>
+                        <linearGradient id="dragonGrad2" x1="30" y1="32" x2="128" y2="128"
+                            gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#fb923c" />
+                            <stop offset="1" stop-color="#f97316" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+
+            <div class="card" style="margin-bottom:12px;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+                    <div>
+                        <h2 style="font-size:20px;font-weight:800;" id="dragonName">Friendly Dragon</h2>
+                        <span style="font-size:12px;color:var(--text-muted);" id="dragonSubtype">3D-Styled Winged
+                            Reptilian</span>
+                    </div>
+                    <span class="badge-pill cyan" id="dragonIdBadge">98% ID</span>
+                </div>
+
+                <p style="font-size:12.5px;color:var(--text-muted);line-height:1.5;margin-bottom:10px;"
+                    id="dragonDescription">A cheerful,
+                    stylized winged dragon depicted in mid-flight with distinct horns, balanced tail, and warm scales.
+                </p>
+
+                <div class="behavior-box">
+                    <b style="color:var(--text-main);">Behavior:</b> <span id="dragonBehavior">Playful aerial guardian
+                        that greets friendly travelers.</span>
+                </div>
+
+                <div style="font-size:12px;font-weight:700;margin-bottom:4px;">Detected Color Palette</div>
+                <div class="swatch-row" id="dragonSwatches" style="margin-bottom:14px;">
+                    <span class="swatch"><i style="background:#f97316;"></i> Bright Orange</span>
+                    <span class="swatch"><i style="background:#fde047;"></i> Soft Gold</span>
+                </div>
+
+                <div class="meter-row">
+                    <div class="meter-head"><span id="dragonStat1Label">Friendliness</span><span
+                            id="dragonStat1Val">92%</span></div>
+                    <div class="meter-track">
+                        <div class="meter-fill" id="dragonStat1Fill" style="width:92%;background:var(--emerald);">
+                        </div>
+                    </div>
+                </div>
+                <div class="meter-row" style="margin-bottom:0;">
+                    <div class="meter-head"><span id="dragonStat2Label">Flight Agility</span><span
+                            id="dragonStat2Val">84%</span></div>
+                    <div class="meter-track">
+                        <div class="meter-fill" id="dragonStat2Fill" style="width:84%;background:var(--cyan);">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-grid-2">
+                <button class="btn btn-ghost btn-sm" onclick="saveCurrentMonster()">Save Card</button>
+                <button class="btn btn-cyan btn-sm" onclick="startRandomMonsterScan()">Scan Again</button>
+            </div>
+        </section>
+
+        <!-- 13. LOTTO NUMBER LAB -->
+        <section id="lotto" class="screen has-nav" data-accent="rose" data-nav="true" data-tab="lotto">
+            <div class="topbar">
+                <div class="topbar-left">
+                    <button class="icon-btn" onclick="show('home')" aria-label="Back">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2">
+                            <path d="M15 18l-6-6 6-6" />
+                        </svg>
+                    </button>
+                    <span class="topbar-title">Lotto Number Lab</span>
+                </div>
+                <span class="badge-pill rose">RNG &amp; Simulator</span>
+            </div>
+
+            <div class="card" style="margin-bottom:12px;">
+                <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:8px;">GAME FORMAT
+                </div>
+                <select class="select-field" id="lottoGame" onchange="updateLottoGameMeta()">
+                    <option>Ultra Lotto 6/58</option>
+                    <option>Grand Lotto 6/55</option>
+                    <option>Super Lotto 6/49</option>
+                    <option>Mega Lotto 6/45</option>
+                    <option>Lotto 6/42</option>
+                </select>
+                <div
+                    style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-muted);gap:8px;">
+                    <span>Sample Hot: <b style="color:var(--amber);" id="lottoHotNums">07, 19, 34</b></span>
+                    <span id="lottoSchedule">Tue/Fri/Sun &bull; 9 PM</span>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom:12px;">
+                <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:8px;">STRATEGY MODE
+                </div>
+                <div class="chip-row" style="margin-bottom:12px;">
+                    <button type="button" class="chip rose rose-active" onclick="setLottoStrategy('random', this)">Pure
+                        Random</button>
+                    <button type="button" class="chip rose" onclick="setLottoStrategy('balanced', this)">Balanced
+                        Split</button>
+                    <button type="button" class="chip rose" onclick="setLottoStrategy('hot', this)">Hot
+                        Weighted</button>
+                </div>
+
+                <div class="lotto-inputs-grid">
+                    <div>
+                        <label class="input-label" for="lottoLuckyInput">Lock Lucky # (max 3)</label>
+                        <input class="input-field" id="lottoLuckyInput" type="text" placeholder="e.g. 7, 19"
+                            style="padding:10px 12px;font-size:13px;">
+                    </div>
+                    <div>
+                        <label class="input-label" for="lottoExcludeInput">Exclude #</label>
+                        <input class="input-field" id="lottoExcludeInput" type="text" placeholder="e.g. 13, 44"
+                            style="padding:10px 12px;font-size:13px;">
+                    </div>
+                </div>
+
+                <div class="seed-bar">
+                    <div class="seed-bar-info" id="lottoSeedLabel">Photo Lucky Seed: None (Optional)</div>
+                    <div style="display:flex;gap:6px;flex-shrink:0;">
+                        <label class="btn btn-ghost btn-sm" for="lottoSeedFile"
+                            style="width:auto;padding:6px 10px;font-size:11.5px;">Scan Photo</label>
+                        <button type="button" class="btn btn-ghost btn-sm hidden" id="lottoClearSeedBtn"
+                            onclick="clearLottoSeed()"
+                            style="width:auto;padding:6px 10px;font-size:11.5px;">Clear</button>
+                    </div>
+                </div>
+                <input id="lottoSeedFile" type="file" accept="image/*" hidden
+                    onchange="previewFile(this,'lottoSeedPreview')">
+            </div>
+
+            <button class="btn btn-rose" onclick="startLottoGeneration()">Generate Number Set</button>
+            <p style="text-align:center;font-size:11.5px;color:var(--text-dim);margin-top:10px;">Entertainment &amp;
+                probability demo only &bull; Draws are strictly random</p>
+        </section>
+
+        <!-- 14. COMPUTING POOL -->
+        <section id="predicting" class="screen" data-accent="rose" data-nav="false">
+            <div class="topbar">
+                <div class="topbar-left">
+                    <button class="icon-btn" onclick="show('lotto')" aria-label="Cancel">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2">
+                            <path d="M18 6L6 18M6 6l12 12" />
+                        </svg>
+                    </button>
+                    <span class="topbar-title">Computing Pool</span>
+                </div>
+                <span class="badge-pill rose" id="lottoSamplingBadge">Sampling</span>
+            </div>
+
+            <div class="splash-wrap" style="padding:10px 0;">
+                <div class="mascot-ring"
+                    style="border-color:rgba(251,113,133,0.35);background:var(--rose-soft);box-shadow:0 20px 50px rgba(251,113,133,0.18);">
+                    <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#fb7185" stroke-width="1.8">
+                        <circle cx="12" cy="12" r="9" />
+                        <circle cx="12" cy="12" r="4" />
+                        <path d="M12 3v2M12 19v2M3 12h2M19 12h2" />
+                    </svg>
+                </div>
+                <h2 style="font-size:19px;margin-bottom:6px;">Generating Combination...</h2>
+                <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:22px;" id="lottoComputingSub">Applying
+                    range constraints &amp; sorting unique picks</p>
+                <div class="progress-track" style="margin-bottom:16px;">
+                    <div class="progress-fill rose determinate" id="lottoProgressFill"></div>
+                </div>
+                <div class="card" style="width:100%;text-align:left;">
+                    <div class="step-check"><span class="step-dot" style="color:var(--rose);">&#9675;</span> Validating
+                        pool &amp; constraints</div>
+                    <div class="step-check"><span class="step-dot" style="color:var(--rose);">&#9675;</span> Applying
+                        strategy weights</div>
+                    <div class="step-check"><span class="step-dot" style="color:var(--rose);">&#9675;</span> Sorting
+                        unique lucky picks...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 15. LOTTO RESULT -->
+        <section id="lottoResult" class="screen has-nav" data-accent="rose" data-nav="true" data-tab="lotto">
+            <div class="topbar">
+                <div class="topbar-left">
+                    <button class="icon-btn" onclick="show('lotto')" aria-label="Back">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2">
+                            <path d="M15 18l-6-6 6-6" />
+                        </svg>
+                    </button>
+                    <span class="topbar-title">Number Lab Card</span>
+                </div>
+                <span class="badge-pill rose" id="lottoStrategyBadge">Pure Random</span>
+            </div>
+
+            <div class="card" style="margin-bottom:12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                    <span style="font-size:12px;color:var(--text-muted);font-weight:700;">TARGET GAME</span>
+                    <span class="badge-pill amber" id="resultGame">Ultra Lotto 6/58</span>
+                </div>
+
+                <div class="balls-row" id="numberSet"></div>
+
+                <div class="meter-row" style="margin-top:12px;">
+                    <div class="meter-head"><span>Even / Odd Balance</span><span id="lottoSpreadLabel">3 Even / 3
+                            Odd</span></div>
+                    <div class="meter-track">
+                        <div class="meter-fill" id="lottoSpreadFill"
+                            style="width:50%;background:linear-gradient(90deg,var(--rose),var(--amber));">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="insight-grid">
+                    <div class="insight-cell"><span>Sum Total</span><b id="lottoSumVal">171</b></div>
+                    <div class="insight-cell"><span>Low / High Split</span><b id="lottoRangeVal">3 Low / 3 High</b>
+                    </div>
+                    <div class="insight-cell"><span>Consecutive Pairs</span><b id="lottoConsecVal">0 Pairs</b></div>
+                    <div class="insight-cell"><span>Locked Lucky #</span><b id="lottoLockedVal">None</b></div>
+                </div>
+
+                <div class="sim-draw-box">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                        <div>
+                            <b style="font-size:12.5px;display:block;">Draw Simulator</b>
+                            <span style="font-size:11px;color:var(--text-muted);" id="simResultLabel">Test this ticket
+                                against a random draw</span>
+                        </div>
+                        <button type="button" class="btn btn-ghost btn-sm"
+                            style="width:auto;padding:7px 11px;font-size:12px;" onclick="simulateLottoDraw()">Simulate
+                            Draw</button>
+                    </div>
+                    <div class="sim-balls-row hidden" id="simBallsRow"></div>
+                </div>
+
+                <div
+                    style="margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--bg-glass);border:1px solid var(--border-subtle);font-size:11.5px;line-height:1.45;color:var(--text-muted);">
+                    <b style="color:var(--text-main);">Disclaimer:</b> For demonstration &amp; probability education
+                    only. Lottery draws are independent and purely random.
+                </div>
+            </div>
+
+            <div class="btn-grid-3">
+                <button class="btn btn-ghost btn-sm" onclick="makePrediction()">Re-roll</button>
+                <button class="btn btn-ghost btn-sm" onclick="copyLottoNumbers()">Copy</button>
+                <button class="btn btn-rose btn-sm" onclick="saveCurrentLotto()">Save</button>
+            </div>
+        </section>
+
+        <!-- 16. HISTORY / SAVED VAULT -->
+        <section id="history" class="screen has-nav" data-accent="brand" data-nav="true" data-tab="history">
+            <div class="topbar">
+                <div class="topbar-left">
+                    <span class="topbar-title" style="font-size:18px;">Saved Vault</span>
+                </div>
+                <div class="vault-actions">
+                    <span class="badge-pill" id="vaultCountBadge">3 Items</span>
+                </div>
+            </div>
+
+            <div class="module-list" id="vaultList"></div>
+        </section>
+
+        <!-- 17. SETTINGS -->
+        <section id="settings" class="screen has-nav" data-accent="brand" data-nav="true" data-tab="settings">
+            <div class="topbar">
+                <div class="topbar-left">
+                    <button class="icon-btn" onclick="show('home')" aria-label="Back">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2">
+                            <path d="M15 18l-6-6 6-6" />
+                        </svg>
+                    </button>
+                    <span class="topbar-title">Settings</span>
+                </div>
+                <span class="badge-pill">Prototype</span>
+            </div>
+
+            <div class="section-label" style="margin-top:0;">Account</div>
+            <div class="card" style="margin-bottom:14px;">
+                <div class="profile-row" style="margin-bottom:12px;">
+                    <div class="avatar-badge" id="profileAvatar">G</div>
+                    <div style="flex:1;min-width:0;">
+                        <b id="profileName" style="display:block;font-size:15px;">Guest Explorer</b>
+                        <span id="profileEmail"
+                            style="display:block;font-size:12px;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;">Not
+                            signed in</span>
+                    </div>
+                    <span class="badge-pill" id="profileBadge">Guest</span>
+                </div>
+                <button class="btn btn-ghost btn-sm" id="authActionBtn" onclick="logoutUser()">Sign In /
+                    Switch
+                    Account</button>
+            </div>
+
+            <div class="section-label">Appearance &amp; Controls</div>
+            <div class="card" style="padding: 4px 16px;margin-bottom:14px;">
+                <div class="toggle-row">
+                    <div class="toggle-info">
+                        <b>Light Studio Theme</b>
+                        <span>Switch between dark cyber &amp; warm cream UI</span>
+                    </div>
+                    <div class="switch" id="themeSwitch" onclick="toggleTheme(this)"></div>
+                </div>
+                <div class="toggle-row">
+                    <div class="toggle-info">
+                        <b>Viewfinder Grid Overlay</b>
+                        <span>Show alignment brackets on camera preview</span>
+                    </div>
+                    <div class="switch on" id="hudSwitch" onclick="toggleHudGrid(this)"></div>
+                </div>
+                <div class="toggle-row">
+                    <div class="toggle-info">
+                        <b>Haptic Feedback</b>
+                        <span>Tactile response on scan completion</span>
+                    </div>
+                    <div class="switch on" id="hapticSwitch" onclick="toggleHaptics(this)"></div>
+                </div>
+            </div>
+
+            <div class="section-label">About Prototype</div>
+            <div class="card">
+                <b style="font-size:15px;">VisionLab UI Concept</b>
+                <p style="font-size:12.5px;color:var(--text-muted);line-height:1.5;margin:6px 0 12px;">
+                    Version 2.0
+                    Interactive Showcase. Uses local browser state (no database) with live speech synthesis,
+                    color
+                    sampling, and optional webcam preview.</p>
+                <button class="btn btn-ghost btn-sm" onclick="resetDemoData()">Reset Demo Vault &amp;
+                    Settings</button>
+            </div>
+        </section>
+
+        <!-- Persistent Bottom Navigation -->
+        <nav class="bottom-nav" id="bottomNav">
+            <button class="nav-item active" data-target="home" onclick="show('home')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                    <polyline points="9 22 9 12 15 12 15 22" />
+                </svg>
+                Home
+            </button>
+            <button class="nav-item" data-target="sign" onclick="show('sign')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 11V6a2 2 0 0 0-4 0v5" />
+                    <path d="M14 10V4a2 2 0 0 0-4 0v6" />
+                    <path d="M10 10.5V6a2 2 0 0 0-4 0v8" />
+                    <path
+                        d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+                </svg>
+                Sign
+            </button>
+            <button class="nav-item" data-target="monster" onclick="show('monster')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                        d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2" />
+                    <rect x="7" y="8" width="10" height="8" rx="3" />
+                </svg>
+                Scanner
+            </button>
+            <button class="nav-item" data-target="lotto" onclick="show('lotto')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="9" />
+                    <circle cx="12" cy="12" r="4" />
+                </svg>
+                Lotto
+            </button>
+            <button class="nav-item" data-target="history" onclick="show('history')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                </svg>
+                Vault
+            </button>
+        </nav>
+
+        <div class="home-indicator"></div>
+    </div>
+
+    <div class="image-modal" id="imageViewerModal" onclick="closeImageViewer()" role="dialog" aria-modal="true"
+        aria-label="Image Preview">
+        <div class="image-modal-card" onclick="event.stopPropagation()">
+            <div class="image-modal-head">
+                <div>
+                    <div class="image-modal-title" id="imageViewerTitle">Specimen Preview</div>
+                    <span class="image-modal-sub" id="imageViewerSub">Full Resolution View</span>
+                </div>
+                <button type="button" class="icon-btn" onclick="closeImageViewer()" aria-label="Close image preview">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="M18 6L6 18M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <img class="image-modal-img" id="imageViewerImg" src="" alt="Full scanned preview">
+        </div>
+    </div>
+
+    <script src="js/app.js" defer></script>
+</body>
+
+</html>
